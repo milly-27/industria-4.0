@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indústria 4.0 - Infográfico Circular</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #89CFF0 0%, #B4D4E1 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .infographic {
+            position: relative;
+            width: 550px;
+            height: 550px;
+            flex-shrink: 0;
+        }
+
+        .circle-svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .segment {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .segment:hover {
+            opacity: 0.8;
+            filter: brightness(1.1);
+        }
+
+        .segment-text {
+            pointer-events: none;
+        }
+
+        .center-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, #FDB813 0%, #F39C12 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            border: 8px solid white;
+            z-index: 10;
+        }
+
+        .center-icon i {
+            font-size: 4.5rem;
+            color: white;
+        }
+
+        .title-section {
+            text-align: left;
+            color: white;
+            width: 400px;
+            flex-shrink: 0;
+            position: absolute;
+            right: 0;
+        }
+
+        .title-section h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            line-height: 1.2;
+            transition: opacity 0.3s ease;
+        }
+
+        .title-section p {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+        }
+
+        .title-section.hidden {
+            opacity: 0;
+        }
+
+        .info-section {
+            text-align: left;
+            color: white;
+            width: 400px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            flex-shrink: 0;
+            position: absolute;
+            right: 0;
+        }
+
+        .info-section.show {
+            opacity: 1;
+        }
+
+        .info-section h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .info-section p {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .clouds {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 100px;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 100px;
+        }
+
+        .cloud1 {
+            width: 120px;
+            height: 50px;
+            bottom: 50px;
+            left: 10%;
+        }
+
+        .cloud1::before {
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            left: 20px;
+        }
+
+        .cloud1::after {
+            width: 80px;
+            height: 50px;
+            top: -20px;
+            right: 20px;
+        }
+
+        .cloud2 {
+            width: 150px;
+            height: 60px;
+            bottom: 30px;
+            right: 15%;
+        }
+
+        .cloud2::before {
+            width: 70px;
+            height: 70px;
+            top: -35px;
+            left: 30px;
+        }
+
+        .cloud2::after {
+            width: 90px;
+            height: 60px;
+            top: -25px;
+            right: 25px;
+        }
+
+        .cloud3 {
+            width: 100px;
+            height: 40px;
+            bottom: 80px;
+            left: 40%;
+        }
+
+        .cloud3::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 15px;
+        }
+
+        .cloud3::after {
+            width: 60px;
+            height: 40px;
+            top: -15px;
+            right: 15px;
+        }
+
+        .tooltip {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            max-width: 300px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1000;
+            line-height: 1.5;
+        }
+
+        .tooltip.show {
+            opacity: 1;
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .title-section h1 {
+                font-size: 3rem;
+            }
+
+            .infographic {
+                width: 500px;
+                height: 500px;
+            }
+
+            .center-icon {
+                width: 160px;
+                height: 160px;
+            }
+
+            .center-icon i {
+                font-size: 4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .infographic {
+                width: 400px;
+                height: 400px;
+            }
+
+            .center-icon {
+                width: 120px;
+                height: 120px;
+            }
+
+            .center-icon i {
+                font-size: 3rem;
+            }
+
+            .title-section h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="infographic" id="infographic">
+            <svg class="circle-svg" viewBox="0 0 400 400" id="circleSvg">
+            </svg>
+            <div class="center-icon">
+                <i class="fas fa-industry"></i>
+            </div>
+        </div>
+
+        <div class="title-section" id="titleSection">
+            <h1>Indústria 4.0</h1>
+            <p>Infográfico Interativo</p>
+        </div>
+
+        <div class="info-section" id="infoSection">
+            <h2 id="infoTitle"></h2>
+            <p id="infoDescription"></p>
+        </div>
+    </div>
+
+    <div class="clouds">
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script>
+        const segmentos = [
+            {
+                titulo: "01",
+                subtitulo: "Antes",
+                descricao: "Indústria 3.0: Máquinas automatizadas trabalhavam sozinhas. Se uma máquina parasse, as outras não sabiam.",
+                cor: "#00CED1"
+            },
+            {
+                titulo: "02",
+                subtitulo: "Agora",
+                descricao: "Indústria 4.0: Máquinas, produtos e sistemas conversam em tempo real. A produção se ajusta sozinha, mais rápida e com menos erros.",
+                cor: "#00BFFF"
+            },
+            {
+                titulo: "03",
+                subtitulo: "Objetivo",
+                descricao: "Criar Fábricas Inteligentes (Smart Factories) onde tudo é flexível e adaptado rapidamente às necessidades do cliente.",
+                cor: "#1E90FF"
+            },
+            {
+                titulo: "04",
+                subtitulo: "IoT",
+                descricao: "Internet das Coisas: Os 'olhos e ouvidos' da fábrica. Sensores coletam dados e permitem comunicação pela internet.",
+                cor: "#8B0000"
+            },
+            {
+                titulo: "05",
+                subtitulo: "IA & Big Data",
+                descricao: "O 'cérebro' da fábrica. Big Data coleta informações gigantescas e IA analisa para otimizar processos.",
+                cor: "#FF6347"
+            },
+            {
+                titulo: "06",
+                subtitulo: "Cloud",
+                descricao: "Computação em Nuvem: Dados e softwares armazenados e processados, acessíveis de qualquer lugar.",
+                cor: "#FF8C00"
+            },
+            {
+                titulo: "07",
+                subtitulo: "Robótica",
+                descricao: "Robôs Autônomos e Cobots trabalham sozinhos ou ao lado de humanos em tarefas pesadas e repetitivas com segurança.",
+                cor: "#FFD700"
+            },
+            {
+                titulo: "08",
+                subtitulo: "CPS",
+                descricao: "Sistemas Ciberfísicos: União do mundo físico (máquinas) com o virtual (software e dados).",
+                cor: "#32CD32"
+            },
+            {
+                titulo: "09",
+                subtitulo: "Impressão 3D",
+                descricao: "Manufatura Aditiva: Cria peças sob medida rapidamente, adicionando material camada por camada.",
+                cor: "#20B2AA"
+            },
+            {
+                titulo: "10",
+                subtitulo: "Simulação",
+                descricao: "Cria 'gêmeos digitais' para testar mudanças e prever problemas antes de gastar no mundo real.",
+                cor: "#9370DB"
+            }
+        ];
+
+        const svg = document.getElementById('circleSvg');
+        const tooltip = document.getElementById('tooltip');
+        const titleSection = document.getElementById('titleSection');
+        const infoSection = document.getElementById('infoSection');
+        const infoTitle = document.getElementById('infoTitle');
+        const infoDescription = document.getElementById('infoDescription');
+        const centerX = 200;
+        const centerY = 200;
+        const radius = 190;
+        const innerRadius = 90;
+        const totalSegments = segmentos.length;
+        const anglePerSegment = (2 * Math.PI) / totalSegments;
+
+        function polarToCartesian(centerX, centerY, radius, angleInRadians) {
+            return {
+                x: centerX + radius * Math.cos(angleInRadians),
+                y: centerY + radius * Math.sin(angleInRadians)
+            };
+        }
+
+        function createSegmentPath(startAngle, endAngle, outerR, innerR) {
+            const start = polarToCartesian(centerX, centerY, outerR, startAngle);
+            const end = polarToCartesian(centerX, centerY, outerR, endAngle);
+            const startInner = polarToCartesian(centerX, centerY, innerR, endAngle);
+            const endInner = polarToCartesian(centerX, centerY, innerR, startAngle);
+
+            const largeArcFlag = endAngle - startAngle <= Math.PI ? "0" : "1";
+
+            const d = [
+                "M", start.x, start.y,
+                "A", outerR, outerR, 0, largeArcFlag, 1, end.x, end.y,
+                "L", startInner.x, startInner.y,
+                "A", innerR, innerR, 0, largeArcFlag, 0, endInner.x, endInner.y,
+                "Z"
+            ].join(" ");
+
+            return d;
+        }
+
+        segmentos.forEach((seg, index) => {
+            const startAngle = index * anglePerSegment;
+            const endAngle = startAngle + anglePerSegment;
+            const midAngle = startAngle + anglePerSegment / 2;
+
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', createSegmentPath(startAngle, endAngle, radius, innerRadius));
+            path.setAttribute('fill', seg.cor);
+            path.setAttribute('stroke', 'white');
+            path.setAttribute('stroke-width', '3');
+            path.classList.add('segment');
+
+            path.addEventListener('mouseenter', (e) => {
+                titleSection.classList.add('hidden');
+                infoSection.classList.add('show');
+                infoTitle.textContent = seg.titulo + ' - ' + seg.subtitulo;
+                infoDescription.textContent = seg.descricao;
+            });
+
+            path.addEventListener('mouseleave', () => {
+                titleSection.classList.remove('hidden');
+                infoSection.classList.remove('show');
+            });
+
+            svg.appendChild(path);
+
+            const textRadius = (radius + innerRadius) / 2;
+            const textPos = polarToCartesian(centerX, centerY, textRadius, midAngle);
+
+            // Rotaciona o texto 90 graus para a direita
+            let textAngle = 90;
+
+            const textNum = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            textNum.setAttribute('x', textPos.x);
+            textNum.setAttribute('y', textPos.y - 8);
+            textNum.setAttribute('text-anchor', 'middle');
+            textNum.setAttribute('fill', 'white');
+            textNum.setAttribute('font-size', '20');
+            textNum.setAttribute('font-weight', 'bold');
+            textNum.setAttribute('transform', `rotate(${textAngle}, ${textPos.x}, ${textPos.y})`);
+            textNum.classList.add('segment-text');
+            textNum.textContent = seg.titulo;
+            svg.appendChild(textNum);
+
+            const textSub = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            textSub.setAttribute('x', textPos.x);
+            textSub.setAttribute('y', textPos.y + 10);
+            textSub.setAttribute('text-anchor', 'middle');
+            textSub.setAttribute('fill', 'white');
+            textSub.setAttribute('font-size', '13');
+            textSub.setAttribute('font-weight', 'bold');
+            textSub.setAttribute('transform', `rotate(${textAngle}, ${textPos.x}, ${textPos.y})`);
+            textSub.classList.add('segment-text');
+            textSub.textContent = seg.subtitulo;
+            svg.appendChild(textSub);
+        });
+    </script>
+</body>
+</html>
